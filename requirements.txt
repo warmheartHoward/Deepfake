@@ -1,0 +1,58 @@
+# DeepFace - pip requirements
+# Install AFTER activating the stream_video conda env (Python 3.10)
+#
+# Installation order matters! Follow these steps:
+#
+# Step 1: PyTorch (from pytorch.org, CUDA 12.1 wheels)
+#   pip install torch==2.3.1 torchvision==0.18.1 --index-url https://download.pytorch.org/whl/cu121
+#
+# Step 2: ONNX Runtime GPU
+#   pip install onnxruntime-gpu==1.18.1
+#
+# Step 3: cmake (for insightface), then InsightFace
+#   conda install cmake -c conda-forge -y
+#   pip install insightface==0.7.3
+#
+# Step 4: CodeFormer (from source) + deps
+#   pip install basicsr==1.4.2 facexlib==0.3.0 realesrgan==0.3.0
+#   git clone https://github.com/sczhou/CodeFormer externals/CodeFormer
+#   pip install -e externals/CodeFormer
+#
+# Step 5: Rest of requirements
+#   pip install -r requirements.txt
+#
+# Step 6 (Mode B only, on 5070Ti/4090):
+#   pip install diffusers==0.29.2 transformers==4.41.2 accelerate==0.30.0 safetensors==0.4.3
+#   git clone https://github.com/tencent-ailab/IP-Adapter externals/IP-Adapter
+#   pip install -e externals/IP-Adapter
+
+# Face Analysis
+insightface==0.7.3
+scikit-image==0.23.2
+scipy==1.13.1
+
+# Enhancement
+gfpgan==1.3.8
+basicsr==1.4.2
+facexlib==0.3.0
+realesrgan==0.3.0
+
+# Video
+opencv-python==4.9.0.80
+imageio==2.34.2
+
+# UI & CLI
+gradio==4.44.1
+click==8.1.7
+rich==13.7.1
+
+# Config & Utils
+PyYAML==6.0.1
+numpy==1.26.4
+Pillow==10.3.0
+tqdm==4.66.4
+huggingface_hub==0.23.4
+
+# Testing
+pytest==8.2.2
+pytest-cov==5.0.0

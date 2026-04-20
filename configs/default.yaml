@@ -1,0 +1,78 @@
+# ============================================================
+# DeepFace - Master Configuration
+# ============================================================
+
+mode: photo  # photo | anime
+
+paths:
+  project_root: "D:/Projects/Deepfake"
+  models_dir: "D:/Projects/Deepfake/models"
+  temp_dir: "D:/Projects/Deepfake/temp"
+  output_dir: "D:/Projects/Deepfake/outputs"
+
+# ---- Input/Output (overridden per run via CLI) ----
+source_image: null      # path to reference face image (Mode A)
+anime_image: null       # path to anime character image (Mode B)
+input_video: null       # path to input video
+output_video: null      # path for output video (auto-generated if null)
+
+# ---- Face Detection ----
+face_detection:
+  model: buffalo_l
+  det_size: [640, 640]
+  det_thresh: 0.5
+
+# ---- Face Selection ----
+face_selector:
+  strategy: largest     # largest | center | highest_confidence | index
+  face_index: 0         # used only when strategy=index
+  track_embeddings: true
+  embedding_threshold: 0.4  # cosine distance threshold for face tracking
+
+# ---- Face Swap ----
+face_swap:
+  model: inswapper_128  # inswapper_128
+  onnx_providers:
+    - CUDAExecutionProvider
+    - CPUExecutionProvider
+
+# ---- Face Enhancement ----
+face_enhancement:
+  enabled: true
+  model: codeformer     # codeformer | gfpgan | none
+  fidelity_weight: 0.7  # 0.0=max enhancement, 1.0=max fidelity (CodeFormer only)
+  upscale: 1            # 1=no upscale, 2=2x upscale after enhancement
+
+# ---- Temporal Consistency ----
+temporal:
+  enabled: true
+  method: embedding     # embedding | optical_flow | both
+  optical_flow_alpha: 0.85
+
+# ---- Video Processing ----
+video:
+  extract_fps: null     # null=use source fps, or specify e.g. 25
+  output_codec: libx264 # libx264 | h264_nvenc | libx265
+  output_crf: 18        # quality (lower=better, 18 is near-lossless)
+  output_preset: slow   # ultrafast|fast|medium|slow|veryslow
+  preserve_audio: true
+  frame_limit: null     # null=all frames, or int for testing (e.g. 50)
+
+# ---- Anime Humanization (Mode B only) ----
+anime:
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  ip_adapter_scale: 0.8
+  use_controlnet: false
+  output_resolution: 1024
+  cpu_offload: false    # enable if VRAM < 8GB (dev machine workaround)
+  seed: 42
+
+# ---- Hardware ----
+hardware:
+  device: cuda          # cuda | cpu
+  gpu_id: 0
+  fp16: true
+  batch_size: 1
+  multi_gpu: false
+  gpu_ids: [0]

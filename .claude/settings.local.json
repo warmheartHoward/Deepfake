@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(pip --version)",
+      "Bash(pip list:*)",
+      "Bash(python -c \"import torch; print\\('torch:', torch.__version__\\); print\\('cuda:', torch.cuda.is_available\\(\\)\\)\")",
+      "Bash(python -c \"import urllib.request, json; data = urllib.request.urlopen\\('https://pypi.org/pypi/onnxruntime-gpu/json'\\).read\\(\\); info = json.loads\\(data\\)['info']; print\\('onnxruntime-gpu latest:', info['version']\\)\")",
+      "Bash(conda run:*)",
+      "Bash(nvidia-smi --query-gpu=name,memory.total,driver_model.current --format=csv)"
+    ]
+  }
+}

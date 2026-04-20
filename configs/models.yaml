@@ -1,0 +1,64 @@
+# ============================================================
+# DeepFace - Model Registry
+# ============================================================
+
+models:
+  buffalo_l:
+    description: "InsightFace face detection + ArcFace recognition"
+    local_dir: "models/insightface"
+    # InsightFace downloads automatically via FaceAnalysis(root=...)
+    auto_download: true
+
+  inswapper_128:
+    description: "InSwapper 128x128 face swap ONNX model"
+    local_path: "models/inswapper/inswapper_128.onnx"
+    size_mb: 555
+    sources:
+      - type: huggingface
+        repo_id: "thebiglaskowski/inswapper_128.onnx"
+        filename: "inswapper_128.onnx"
+    sha256: null  # fill in after first download to verify integrity
+
+  codeformer:
+    description: "CodeFormer face restoration model"
+    local_path: "models/codeformer/codeformer.pth"
+    size_mb: 376
+    sources:
+      - type: url
+        url: "https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/codeformer.pth"
+
+  gfpgan_v1_4:
+    description: "GFPGAN v1.4 face enhancement (faster alternative)"
+    local_path: "models/gfpgan/GFPGANv1.4.pth"
+    size_mb: 332
+    sources:
+      - type: url
+        url: "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth"
+
+  # Mode B models (download on 5070Ti / 4090 machines)
+  sdxl_base:
+    description: "Stable Diffusion XL base model (fp16)"
+    local_dir: "models/sdxl/stable-diffusion-xl-base-1.0"
+    size_mb: 6500
+    sources:
+      - type: huggingface
+        repo_id: "stabilityai/stable-diffusion-xl-base-1.0"
+        snapshot: true
+
+  ip_adapter_faceid_plusv2:
+    description: "IP-Adapter FaceID PlusV2 for SDXL"
+    local_path: "models/ip_adapter/ip-adapter-faceid-plusv2_sdxl.bin"
+    size_mb: 920
+    sources:
+      - type: huggingface
+        repo_id: "h94/IP-Adapter-FaceID"
+        filename: "sdxl_models/ip-adapter-faceid-plusv2_sdxl.bin"
+
+  ip_adapter_faceid_plusv2_lora:
+    description: "IP-Adapter FaceID PlusV2 LoRA weights for SDXL"
+    local_path: "models/ip_adapter/ip-adapter-faceid-plusv2_sdxl_lora.safetensors"
+    size_mb: 800
+    sources:
+      - type: huggingface
+        repo_id: "h94/IP-Adapter-FaceID"
+        filename: "sdxl_models/ip-adapter-faceid-plusv2_sdxl_lora.safetensors"
